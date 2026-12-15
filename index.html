@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EndoNews Weekly</title>
+    <style>
+        :root {
+            --bg: #fafbfc;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #555;
+            --text-muted: #888;
+            --border: #e8e8e8;
+            --accent: #2c3e6b;
+            --accent-light: #eef2f7;
+            --link: #1a5276;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-hover: 0 4px 12px rgba(0,0,0,0.1);
+            --radius: 8px;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0d1117;
+                --card-bg: #161b22;
+                --text: #e6edf3;
+                --text-light: #b1bac4;
+                --text-muted: #7d8590;
+                --border: #30363d;
+                --accent: #6e8fcf;
+                --accent-light: #1c2333;
+                --link: #58a6ff;
+                --shadow: 0 1px 3px rgba(0,0,0,0.3);
+                --shadow-hover: 0 4px 12px rgba(0,0,0,0.4);
+            }
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2c3e6b 50%, #1e6b5a 100%);
+            color: white; padding: 44px 0 32px; text-align: center;
+        }
+        header h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
+        header h1 span { font-weight: 300; opacity: 0.85; }
+        .subtitle { font-size: 0.95rem; opacity: 0.75; margin-bottom: 4px; }
+        .header-stats { display: flex; justify-content: center; gap: 28px; margin-top: 18px; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 1.8rem; font-weight: 700; display: block; }
+        .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.65; }
+
+        .nav-bar {
+            background: var(--card-bg); border-bottom: 1px solid var(--border);
+            padding: 12px 0; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow);
+        }
+        .nav-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .nav-tag {
+            display: inline-block; color: white; padding: 4px 12px;
+            border-radius: 20px; font-size: 0.76rem; font-weight: 500; opacity: 0.9;
+        }
+
+        main { padding: 32px 0 60px; }
+        .journal-section { margin-bottom: 36px; }
+        .journal-header {
+            padding: 10px 16px; margin-bottom: 14px; background: var(--accent-light);
+            border-radius: var(--radius); display: flex; align-items: center;
+            justify-content: space-between;
+        }
+        .journal-header h2 { font-size: 1.05rem; font-weight: 600; }
+        .article-count { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+
+        .articles-grid { display: flex; flex-direction: column; gap: 10px; }
+        .article-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 16px 20px; transition: box-shadow 0.2s;
+        }
+        .article-card:hover { box-shadow: var(--shadow-hover); }
+        .article-card a { text-decoration: none; color: var(--link); }
+        .article-card a:hover { text-decoration: underline; }
+        .article-card h3 { font-size: 0.95rem; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+        .article-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+        .authors { font-size: 0.8rem; color: var(--text-light); font-style: italic; }
+        .date-badge {
+            font-size: 0.72rem; color: var(--text-muted); background: var(--accent-light);
+            padding: 2px 8px; border-radius: 10px;
+        }
+        .pmid {
+            font-size: 0.7rem; color: var(--text-muted); font-family: monospace;
+        }
+        .summary { font-size: 0.85rem; color: var(--text-light); line-height: 1.5; }
+
+        footer {
+            text-align: center; padding: 30px 0; border-top: 1px solid var(--border);
+            color: var(--text-muted); font-size: 0.8rem;
+        }
+        footer a { color: var(--text-muted); }
+
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        .empty-state h2 { font-size: 1.3rem; margin-bottom: 10px; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .header-stats { gap: 16px; }
+            .stat-number { font-size: 1.4rem; }
+            .article-card { padding: 12px 14px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>EndoNews <span>Weekly</span></h1>
+            <p class="subtitle">Veille scientifique en endocrinologie</p>
+            <p class="subtitle">01/12/2026 — 15/12/2026</p>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-number">51</span>
+                    <span class="stat-label">Articles</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Revues</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <div class="container">
+            <div class="nav-tags">
+                <span class="nav-tag" style="background-color: #1a5276">JCEM (10)</span>
+<span class="nav-tag" style="background-color: #6c3483">Endocr Rev (1)</span>
+<span class="nav-tag" style="background-color: #117864">Thyroid (10)</span>
+<span class="nav-tag" style="background-color: #c0392b">Diabetes Care (10)</span>
+<span class="nav-tag" style="background-color: #2874a6">EJE (10)</span>
+<span class="nav-tag" style="background-color: #8e44ad">Nat Rev Endocrinol (10)</span>
+
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            
+        <section class="journal-section">
+            <div class="journal-header" style="border-left: 4px solid #1a5276">
+                <h2>The Journal of Clinical Endocrinology &amp; Metabolism</h2>
+                <span class="article-count">10 articles</span>
+            </div>
+            <div class="articles-grid">
+                
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag494" target="_blank" rel="noopener noreferrer">
+                        <h3>Predictors of Pubertal Progression in Girls with an Initial Negative GnRH Stimulation Test.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Cho MH, Oh JH, Shim YS et al.</span>
+                        <span class="date-badge">14/12/2026</span>
+                        <span class="pmid">PMID: 43182677</span>
+                    </div>
+                    <p class="summary">An initial negative gonadotropin-releasing hormone (GnRH) stimulation test does not exclude subsequent pubertal progression in girls with suspected central precocious puberty (CPP), but predictors of progression remain unclear. To identify predictors of pubertal progression after an initial negat...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag490" target="_blank" rel="noopener noreferrer">
+                        <h3>Approach to the Management of Female Athletes with Amenorrhea.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Weems C, Rotsaert C, Perez A et al.</span>
+                        <span class="date-badge">10/12/2026</span>
+                        <span class="pmid">PMID: 43165229</span>
+                    </div>
+                    <p class="summary">Female athletes may develop functional hypothalamic amenorrhea due to relative energy deficiency resulting from inadequate caloric intake relative to exercise energy expenditure. This energy deficit triggers hormonal adaptations that aim to conserve energy, optimize substrate availability, and pr...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag457" target="_blank" rel="noopener noreferrer">
+                        <h3>Correction to: &quot;Renal Protective Effect of Metformin in Type 2 Diabetes Patients&quot;.</h3>
+                    </a>
+                    <div class="article-meta">
+                        
+                        <span class="date-badge">10/12/2026</span>
+                        <span class="pmid">PMID: 43165001</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag488" target="_blank" rel="noopener noreferrer">
+                        <h3>Trends in Thyroid Ultrasound Use and Diagnostic Timing in the US, 2011-2023.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Takagi M, Claros AG, Seib CD et al.</span>
+                        <span class="date-badge">08/12/2026</span>
+                        <span class="pmid">PMID: 43153448</span>
+                    </div>
+                    <p class="summary">Increasing thyroid ultrasound (TUS) use has raised concerns about overdiagnosis and overtreatment. To characterize trends in TUS use and downstream outcomes. Retrospective cohort study. Commercial and Medicare Advantage claims across the U.S. Adults undergoing a first observed TUS from 2011 to 20...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag384" target="_blank" rel="noopener noreferrer">
+                        <h3>Pediatric patients with papillary thyroid carcinoma and a structurally incomplete response: longitudinal outcomes and need for a second intervention.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Kotwal N, Ghossein R, Saliba M et al.</span>
+                        <span class="date-badge">07/12/2026</span>
+                        <span class="pmid">PMID: 43147629</span>
+                    </div>
+                    <p class="summary">This study aims to describe short-term responses and long-term outcomes in pediatric patients treated with total thyroidectomy (TT) and I-131, with a focus on patients with a structural incomplete response. This was a retrospective chart review of patients treated between 2002 and 2020 at a high-...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag486" target="_blank" rel="noopener noreferrer">
+                        <h3>Movement Behaviors and Sleep Patterns in Non-Obese Girls With Premature Adrenarche: A BEGRADE Study.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Phan D, Augsburger P, Zingg T et al.</span>
+                        <span class="date-badge">07/12/2026</span>
+                        <span class="pmid">PMID: 43145977</span>
+                    </div>
+                    <p class="summary">The relationship between movement behaviors, sleep and premature adrenarche (PA) are not well understood. By contrast, accelerated early growth has been associated with PA and obesity, yet evidence in non-obese PA girls remains limited. To compare 24-hour movement behaviors between girls with PA ...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag485" target="_blank" rel="noopener noreferrer">
+                        <h3>Romosozumab is associated with large BMD increases in premenopausal idiopathic osteoporosis.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Lynch L, Kamanda-Kosseh M, Christopoulos A et al.</span>
+                        <span class="date-badge">03/12/2026</span>
+                        <span class="pmid">PMID: 43130559</span>
+                    </div>
+                    <p class="summary">Premenopausal women with idiopathic osteoporosis (PremenIOP) have profound deficits in bone mineral density (BMD)/microarchitecture. Romosozumab has not been studied in PremenIOP. To define effects of romosozumab on BMD and bone turnover markers (BTM) in PremenIOP; compare response to historical,...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag392" target="_blank" rel="noopener noreferrer">
+                        <h3>Efficacy and safety of oral VK2735, a GIP/GLP-1 receptor dual agonist, for weight management in participants without diabetes: 13-week VENTURE-Oral study.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Apovian CM, Hedges P, Bays HE et al.</span>
+                        <span class="date-badge">03/12/2026</span>
+                        <span class="pmid">PMID: 43130492</span>
+                    </div>
+                    <p class="summary">Obesity is a global health crisis, driving long-term cardiometabolic, mechanical, and economic burdens. Oral alternatives are needed to achieve greater access for those who suffer from obesity and to ensure long-term use in a convenient, cost-effective manner. To evaluate the safety, tolerability...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag473" target="_blank" rel="noopener noreferrer">
+                        <h3>Correction to: Effect of Spironolactone and Cyproterone Acetate on Breast Growth in Transgender People: A Randomized Clinical Trial.</h3>
+                    </a>
+                    <div class="article-meta">
+                        
+                        <span class="date-badge">02/12/2026</span>
+                        <span class="pmid">PMID: 43122956</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/clinem/dgag378" target="_blank" rel="noopener noreferrer">
+                        <h3>Approach to transition of patients with Prader-Willi syndrome.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Yordanova N, Kerkhof GF, de Graaff LCG</span>
+                        <span class="date-badge">02/12/2026</span>
+                        <span class="pmid">PMID: 43122949</span>
+                    </div>
+                    
+                </article>
+            </div>
+        </section>
+        <section class="journal-section">
+            <div class="journal-header" style="border-left: 4px solid #6c3483">
+                <h2>Endocrine Reviews</h2>
+                <span class="article-count">1 article</span>
+            </div>
+            <div class="articles-grid">
+                
+                <article class="article-card">
+                    <a href="https://doi.org/10.1210/endrev/bnag046" target="_blank" rel="noopener noreferrer">
+                        <h3>Adipose NLRP3 Inflammasome in Obesity: Mechanisms, Crosstalk, and Therapeutic Targeting.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Javaid HMA, Nagarajan S, Mantzoros CS et al.</span>
+                        <span class="date-badge">14/12/2026</span>
+                        <span class="pmid">PMID: 43183055</span>
+                    </div>
+                    <p class="summary">Obesity is characterized by chronic low-grade inflammation within adipose tissue that drives insulin resistance and broader cardiometabolic dysfunction. Among the inflammatory pathways implicated in this process, the NLRP3 inflammasome has emerged as a key integrator of metabolic stress linking a...</p>
+                </article>
+            </div>
+        </section>
+        <section class="journal-section">
+            <div class="journal-header" style="border-left: 4px solid #117864">
+                <h2>Thyroid</h2>
+                <span class="article-count">10 articles</span>
+            </div>
+            <div class="articles-grid">
+                
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261510372" target="_blank" rel="noopener noreferrer">
+                        <h3>In Response to Ward et al.: &quot;The Iatrogenic Delay Paradox: A Call for Contextual Adaptation of the 2026 ATA Guidelines&quot;.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Korevaar TIM, Leung AM, Bliddal S et al.</span>
+                        <span class="date-badge">07/12/2026</span>
+                        <span class="pmid">PMID: 43146430</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261511359" target="_blank" rel="noopener noreferrer">
+                        <h3>Pathogenic THRB Splice Site Variants Lead to Exon 4 Skipping and TRβ1 Gain of Function.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Hönes GS, Liao XH, Sevindik FZ et al.</span>
+                        <span class="date-badge">07/12/2026</span>
+                        <span class="pmid">PMID: 43146428</span>
+                    </div>
+                    <p class="summary">Heterozygous c.283 + 1G&gt;A and c.283G&gt;A variants in the THRB gene, encoding for thyroid hormone receptor (TR) β1 and β2, lead to autosomal dominant macular dystrophy (ADMD). We report the detailed clinical characterization of two first-degree relatives with ADMD, heterozygous for THRB c.283 + 1G&gt;A...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261511389" target="_blank" rel="noopener noreferrer">
+                        <h3>Cumulative Exposure to Subclinical Hypothyroidism and End of Follow-Up Health-Related Quality of Life: Nearly Two Decades of Follow-Up in the Tehran Thyroid Study.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Soltani K, Masoumi S, Rezaei Zadeh Rukerd M et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43115101</span>
+                    </div>
+                    <p class="summary">Subclinical hypothyroidism (SCH) is a common thyroid disorder associated with several complications, yet whether and when to initiate treatment remains debated. Although treatment decisions are usually guided by biomarkers, some individuals report persistent symptoms not fully captured by laborat...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261511451" target="_blank" rel="noopener noreferrer">
+                        <h3>Machine-Learning-Assisted Metabolomic Profiling as a Rule-Out Strategy for Indeterminate Thyroid Nodules: A Proof-of-Concept Study.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Wan TY, Chai LMX, Yu JY et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43115081</span>
+                    </div>
+                    <p class="summary">Indeterminate thyroid fine-needle aspiration biopsy (FNAB) results (Bethesda categories III-V) prompt diagnostic surgery because of the associated malignancy risk. However, up to 50% of these nodules are ultimately benign, leading to potentially avoidable thyroidectomies. We therefore evaluated a...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261510184" target="_blank" rel="noopener noreferrer">
+                        <h3>Redifferentiation of Refractory Thyroid Cancer of Follicular Origin: National French Experience of the ENDOCAN-TUTHYREF Network.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Lamartina L, Castellnou S, Schubert L et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43115079</span>
+                    </div>
+                    <p class="summary">Radioiodine-refractory thyroid cancer (RAI-R TC) is associated with poor prognosis and limited therapeutic options. Redifferentiation therapy, which aims to restore radioiodine (RAI uptake and induce tumor response, has emerged as a promising strategy. The VIEREDIFF study evaluates its efficacy a...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261510175" target="_blank" rel="noopener noreferrer">
+                        <h3>Primary Porcine Thyroid Follicles for In Vitro Assessment of Thyroid Hormone Biosynthesis Disruptors.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Dahmen L, Arnold S, Mählis G et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43115075</span>
+                    </div>
+                    <p class="summary">Chemicals interacting with the tightly regulated thyroid hormone (TH) system (THS), especially TH biosynthesis, can induce severe health effects, given the critical role of TH in regulating metabolism, growth, and neurodevelopment. Exposure to such disruptors, particularly during sensitive develo...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261504546" target="_blank" rel="noopener noreferrer">
+                        <h3>Artificial Intelligence Models to Predict Recurrence in Patients with Differentiated Thyroid Cancer: A PROBAST + AI Systematic Review of Clinical Applicability.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Solis-Pazmino P, Samaniego AF, Golbert L et al.</span>
+                        <span class="date-badge">12/11/2026</span>
+                        <span class="pmid">PMID: 43018984</span>
+                    </div>
+                    <p class="summary">Differentiated thyroid cancer (DTC) generally carries an excellent prognosis, yet recurrence occurs in up to 8-9% of patients. Artificial intelligence (AI) models are increasingly proposed to predict DTC recurrence; however, their methodological quality and clinical readiness are poorly defined. ...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261500974" target="_blank" rel="noopener noreferrer">
+                        <h3>Lymphopenia and Circulating Biomarker Dynamics Associated with Clinical Outcome and Toxicity in Pazopanib-Treated Radioiodine-Refractory Thyroid Cancer: Exploratory Analyses from the Pazothyr Trial.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Rodriguez C, Dalban C, Colombe-Vermorel A et al.</span>
+                        <span class="date-badge">10/11/2026</span>
+                        <span class="pmid">PMID: 43007078</span>
+                    </div>
+                    <p class="summary">Pazopanib showed clinical activity in progressive radioiodine-refractory differentiated thyroid carcinoma (RAIR-DTC), although its use is limited by substantial toxicity not reduced by intermittent treatment. We aimed to identify biomarkers associated with outcome and treatment-related toxicity i...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261499230" target="_blank" rel="noopener noreferrer">
+                        <h3>The Effects of Radioiodine Treatment on Health-Related Quality of Life in Patients Treated for a Differentiated Thyroid Carcinoma: A Systematic Review and Meta-Analysis.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Bondet de La Bernardie S, Lussey-Lepoutre C, Buffet C et al.</span>
+                        <span class="date-badge">03/11/2026</span>
+                        <span class="pmid">PMID: 42975204</span>
+                    </div>
+                    <p class="summary">The incidence of differentiated thyroid carcinoma (DTC) has markedly increased since the 1990s. The patients&#x27; health-related quality of life (HRQoL) is an essential outcome to consider, both short- and long-term. After thyroidectomy, treatment generally includes radioiodine therapy (RIT), the imp...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1177/10507256261500920" target="_blank" rel="noopener noreferrer">
+                        <h3>Paternally Inherited DIO3 Loss and Infantile-Onset Central Hypothyroidism: Human Evidence for a Novel Mechanism of Hypothalamic-Pituitary-Thyroid Axis Dysregulation.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Hori T, Ito H, Sakashita T et al.</span>
+                        <span class="date-badge">24/10/2026</span>
+                        <span class="pmid">PMID: 42921690</span>
+                    </div>
+                    <p class="summary">DIO3 encodes type 3 iodothyronine deiodinase, the major thyroid hormone-inactivating enzyme, and is an imprinted gene with preferential paternal-allele expression demonstrated in human neonatal skin. Dio3-deficient mice develop neonatal thyrotoxicosis followed by central hypothyroidism, but human...</p>
+                </article>
+            </div>
+        </section>
+        <section class="journal-section">
+            <div class="journal-header" style="border-left: 4px solid #c0392b">
+                <h2>Diabetes Care</h2>
+                <span class="article-count">10 articles</span>
+            </div>
+            <div class="articles-grid">
+                
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc26-0327" target="_blank" rel="noopener noreferrer">
+                        <h3>CERS2 Haploinsufficiency Associated With Atypical Partial Lipodystrophy and Severe Steatotic Liver Disease: A RADIANT Discovery.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Besci O, Celik B, Celik Guler M et al.</span>
+                        <span class="date-badge">14/12/2026</span>
+                        <span class="pmid">PMID: 43184180</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc26-1829" target="_blank" rel="noopener noreferrer">
+                        <h3>Hippuric Acid, Fiber Intake, Gut Microbiome, and Cardiometabolic Health in U.S. Populations.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Wang X, Liang X, Wang Z et al.</span>
+                        <span class="date-badge">10/12/2026</span>
+                        <span class="pmid">PMID: 43165851</span>
+                    </div>
+                    <p class="summary">The microbial determinants and metabolic relevance of hippuric acid remain unclear. To identify gut microbial species associated with plasma hippuric acid, we examined relationships among diet, microbiota, and hippuric acid and evaluated associations with type 2 diabetes (T2D), cardiovascular dis...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc26-1828" target="_blank" rel="noopener noreferrer">
+                        <h3>Functional Insights Into HNF1B Variants Enable Improved Interpretation and Diagnosis of Monogenic Diabetes.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Pavithram A, Bouvet D, Saint-Martin C et al.</span>
+                        <span class="date-badge">10/12/2026</span>
+                        <span class="pmid">PMID: 43165823</span>
+                    </div>
+                    <p class="summary">Hepatocyte nuclear factor 1 β-associated maturity onset diabetes of the young (HNF1B-MODY) is characterized by marked phenotypic variability, making genetic diagnosis challenging, particularly for missense variants that are frequently classified as variants of uncertain significance (VUS). Althou...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc26-1634" target="_blank" rel="noopener noreferrer">
+                        <h3>Phenotypic Diabetes Clusters and Durability of Glycemic Control With Glucose-Lowering Therapies in the GRADE Comparative Effectiveness Trial.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Szczerbinski L, Bebu I, Wangden TY et al.</span>
+                        <span class="date-badge">09/12/2026</span>
+                        <span class="pmid">PMID: 43159525</span>
+                    </div>
+                    <p class="summary">To evaluate whether phenotypic diabetes clusters predict durability of glycemic control and differential responses to therapy and provide prognostic value beyond simple clinical features in individuals with type 2 diabetes. We performed a post hoc analysis of the GRADE trial, which randomly assig...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc26-1920" target="_blank" rel="noopener noreferrer">
+                        <h3>Vitamin B12 Levels in Metformin-Treated Participants in GRADE.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Crandall JP, Seaquist ER, Pop-Busui R et al.</span>
+                        <span class="date-badge">09/12/2026</span>
+                        <span class="pmid">PMID: 43159104</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc26-1635" target="_blank" rel="noopener noreferrer">
+                        <h3>Stability and Transitions of Phenotypic Diabetes Clusters During Glucose-Lowering Therapy in the GRADE Clinical Trial.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Szczerbinski L, Wangden TY, Bebu I et al.</span>
+                        <span class="date-badge">07/12/2026</span>
+                        <span class="pmid">PMID: 43147780</span>
+                    </div>
+                    <p class="summary">Phenotype-based clustering of type 2 diabetes offers promise for precision medicine, but whether cluster assignments remain stable and respond differentially to treatment is unclear. We examined cluster stability and treatment effects on transitions in the Glycemia Reduction Approaches in Diabete...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc26-2117" target="_blank" rel="noopener noreferrer">
+                        <h3>Central Adiposity-Related Lipidomic Signatures and Changed Diabetes Risks in a Cohort and Heterogeneous Glycemic Responses in a Dietary Intervention Trial.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Li X, Sun L, Luo Y et al.</span>
+                        <span class="date-badge">04/12/2026</span>
+                        <span class="pmid">PMID: 43137591</span>
+                    </div>
+                    <p class="summary">Whether central adiposity-related circulating lipid signatures link to diabetes risk remains unclear. We aimed to derive a central fat-related lipidomic score (CFLS) and assess its associations with diabetes risk and dietary intervention responses. We derived CFLS in a 6-year cohort (N = 844 with...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc26-2180" target="_blank" rel="noopener noreferrer">
+                        <h3>Explainable AI-Based Decision Support for Nocturnal Hypoglycemia Prevention in Type 1 Diabetes.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Roquemen-Echeverri V, Jacobs PG, Mosquera-Lopez C</span>
+                        <span class="date-badge">04/12/2026</span>
+                        <span class="pmid">PMID: 43137566</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc27-er02a" target="_blank" rel="noopener noreferrer">
+                        <h3>Erratum. 30-Year Trends in Microvascular Complications and Treatment in Adolescents With Type 1 Diabetes. Diabetes Care 2026;49:1613-1620.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Calligaro LI, Liew G, Cho YH et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43118289</span>
+                    </div>
+                    <p class="summary">In the article cited above, data in the results section of the abstract did not correctly correspond with data in the main article text. The sentence originally published as &quot;Over time, multiple daily injection (MDI)/continuous subcutaneous insulin infusion (CSII) use increased, with a decrease i...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.2337/dc26-1444" target="_blank" rel="noopener noreferrer">
+                        <h3>Comparative Incidence of Major Adverse Liver Outcomes and Other Major Complications in Type 2 Diabetes: A Nationwide Cohort Study of 539,914 Swedish Individuals.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Ullman S, Hagström H, Carrero JJ et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43118244</span>
+                    </div>
+                    <p class="summary">Type 2 diabetes is associated with a broad range of complications, most of which are routinely screened for in clinical practice. Steatotic liver disease is common in this population and may progress to cirrhosis; however, screening for liver fibrosis remains low despite guideline recommendations...</p>
+                </article>
+            </div>
+        </section>
+        <section class="journal-section">
+            <div class="journal-header" style="border-left: 4px solid #2874a6">
+                <h2>European Journal of Endocrinology</h2>
+                <span class="article-count">10 articles</span>
+            </div>
+            <div class="articles-grid">
+                
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag241" target="_blank" rel="noopener noreferrer">
+                        <h3>Perioperative management of hormonal active adrenal tumors.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Chiapponi C, Remde H, Fassnacht M</span>
+                        <span class="date-badge">14/12/2026</span>
+                        <span class="pmid">PMID: 43182751</span>
+                    </div>
+                    <p class="summary">The adoption of minimally invasive surgery and the increased awareness of the importance of perioperative medical management have contributed substantially to the reduction in morbidity associated with adrenal surgery over recent decades. The aims of perioperative management are to assess end-org...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag239" target="_blank" rel="noopener noreferrer">
+                        <h3>Recommendation-specific implementation of the 2023 ESE/ENSAT adrenal incidentaloma guideline in the initial diagnostic and therapeutic pathway: a multicentre study across seven Italian referral centres.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Parasiliti-Caprino M, Ceccato F, Procopio M et al.</span>
+                        <span class="date-badge">14/12/2026</span>
+                        <span class="pmid">PMID: 43182710</span>
+                    </div>
+                    <p class="summary">We evaluated real-world implementation of the 2023 European Society of Endocrinology/European Network for the Study of Adrenal Tumors (ESE/ENSAT) adrenal incidentaloma guideline using a recommendation-by-recommendation audit of the initial diagnostic and therapeutic pathway. Multicentre retrospec...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag240" target="_blank" rel="noopener noreferrer">
+                        <h3>A Long-Acting Glucagon Analogue is Effective in Severe Neonatal Congenital Hyperinsulinism.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Cohen A, Amitay E, Schuldenfrei YA et al.</span>
+                        <span class="date-badge">14/12/2026</span>
+                        <span class="pmid">PMID: 43182709</span>
+                    </div>
+                    <p class="summary">Severe congenital hyperinsulinism (CHI) causing persistent neonatal hypoglycemia remains a major therapeutic challenge. Current standards of care, including diazoxide and somatostatin analogues, are often limited by inadequate response or adverse effects, frequently mandating consequent pancreate...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag190" target="_blank" rel="noopener noreferrer">
+                        <h3>Rethinking diminished ovarian reserve in an age-integrated endocrine framework.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Marina LV, Prete A, Radonjić NV</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43168512</span>
+                    </div>
+                    <p class="summary">Diminished ovarian reserve (DOR) was introduced to capture the dependence of fertility potential on both oocyte quantity and the age-related decline in oocyte quality. Despite its widespread clinical use, DOR lacks a universal definition and has been interpreted predominantly within the context o...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag238" target="_blank" rel="noopener noreferrer">
+                        <h3>Hormonal crosstalk in the adrenal gland: from biological principles to clinical implications.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Bechmann N, Gebhardt M, Prete A</span>
+                        <span class="date-badge">11/12/2026</span>
+                        <span class="pmid">PMID: 43168088</span>
+                    </div>
+                    <p class="summary">The adrenal gland comprises two embryologically distinct but functionally integrated endocrine tissues: the steroid-producing cortex and the catecholamine-producing medulla. Under physiological conditions, glucocorticoids released by the adrenal cortex regulate medullary chromaffin cell function ...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag221" target="_blank" rel="noopener noreferrer">
+                        <h3>Correction to: Epidemiology of pheochromocytoma and paraganglioma: population-based cohort study.</h3>
+                    </a>
+                    <div class="article-meta">
+                        
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43159564</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag214" target="_blank" rel="noopener noreferrer">
+                        <h3>Cell-free DNA and circulating BRAF p.V600E as dynamic biomarkers for disease monitoring in BRAF-mutant anaplastic thyroid cancer: a prospective study.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Rodrigues R, da Silva TN, Saramago A et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43159563</span>
+                    </div>
+                    <p class="summary">In BRAF-mutant anaplastic thyroid cancer (ATC), dabrafenib and trametinib (DT) has significantly improved patients&#x27; survival. However, imaging techniques often fail to detect minimal residual disease or early relapse. Liquid biopsy enables minimally invasive monitoring of cell-free DNA (cfDNA) an...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag219" target="_blank" rel="noopener noreferrer">
+                        <h3>Cardiometabolic effects of a 12-week discontinuation and reinitiation of estradiol monotherapy in older transgender women: an exploratory within-subject trial.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">van Heesewijk JO, Geels RES, Kreukels BPC et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43146725</span>
+                    </div>
+                    <p class="summary">The number of transgender women receiving long-term estradiol therapy is increasing. Although estradiol therapy is generally continued lifelong, particularly after gonadectomy, it is sometimes discontinued for medical or personal reasons, while cardiometabolic consequences remain unknown. This st...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag237" target="_blank" rel="noopener noreferrer">
+                        <h3>Whole-genome sequencing identifies cryptic PHEX variants in 8 X-linked hypophosphatemia patients with negative standard genetic testing.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Rothenbuhler A, Bouligand J, Pacot L et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43130383</span>
+                    </div>
+                    <p class="summary">X-linked hypophosphataemia (XLH) is caused by pathogenic PHEX variations, but standard genetic testing fails to identify a causative variant in 10%-15% of clinically suspected cases. We assessed the diagnostic yield of whole-genome sequencing (WGS) in patients with fibroblast growth factor 23 (FG...</p>
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1093/ejendo/lvag224" target="_blank" rel="noopener noreferrer">
+                        <h3>Clinical characteristics and prognosis analysis of pediatric adrenocortical carcinoma: a multicenter retrospective cohort in China.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Lin Y, Mao J, Wu Y et al.</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43123604</span>
+                    </div>
+                    <p class="summary">Pediatric adrenocortical carcinoma (pACC) is a rare childhood tumor with dismal prognosis. This multicenter retrospective study analysed clinical characteristics, therapies, and prognostic factors of Chinese pACC patients. We retrospectively enrolled 155 patients with pathologically confirmed pAC...</p>
+                </article>
+            </div>
+        </section>
+        <section class="journal-section">
+            <div class="journal-header" style="border-left: 4px solid #8e44ad">
+                <h2>Nature Reviews Endocrinology</h2>
+                <span class="article-count">10 articles</span>
+            </div>
+            <div class="articles-grid">
+                
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01347-5" target="_blank" rel="noopener noreferrer">
+                        <h3>Developing a novel insulin receptor agonist.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Greenhill C</span>
+                        <span class="date-badge">10/12/2026</span>
+                        <span class="pmid">PMID: 43167363</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01345-7" target="_blank" rel="noopener noreferrer">
+                        <h3>Gut versus islet: untangling GLP1 sources in glucose homeostasis.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Kang Y, Xu Y</span>
+                        <span class="date-badge">08/12/2026</span>
+                        <span class="pmid">PMID: 43155185</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01346-6" target="_blank" rel="noopener noreferrer">
+                        <h3>New device compensates for vagus nerve dysfunction in diabetes mellitus.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Carty S</span>
+                        <span class="date-badge">08/12/2026</span>
+                        <span class="pmid">PMID: 43155184</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01344-8" target="_blank" rel="noopener noreferrer">
+                        <h3>A remarkable year for pancreatic islet biology, pathology and therapy.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Yang SN, Berggren PO</span>
+                        <span class="date-badge">07/12/2026</span>
+                        <span class="pmid">PMID: 43149680</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01343-9" target="_blank" rel="noopener noreferrer">
+                        <h3>From PCOS to PMOS: changing perspectives and emerging therapies.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Campbell RE</span>
+                        <span class="date-badge">02/12/2026</span>
+                        <span class="pmid">PMID: 43126931</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01342-w" target="_blank" rel="noopener noreferrer">
+                        <h3>Cushing disease: from tumour biology to precision care.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Fragoso MCBV</span>
+                        <span class="date-badge">01/12/2026</span>
+                        <span class="pmid">PMID: 43120133</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01320-2" target="_blank" rel="noopener noreferrer">
+                        <h3>Gut microbiome development could predict T1DM risk.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Tysoe O</span>
+                        <span class="date-badge">12/2026</span>
+                        <span class="pmid">PMID: 42907590</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01319-9" target="_blank" rel="noopener noreferrer">
+                        <h3>A new role in lipid metabolism for an orphan transporter.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Carty S</span>
+                        <span class="date-badge">12/2026</span>
+                        <span class="pmid">PMID: 42897270</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01311-3" target="_blank" rel="noopener noreferrer">
+                        <h3>Effects of weight cycling in the presence and absence of obesity.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Magkos F, Stefan N</span>
+                        <span class="date-badge">12/2026</span>
+                        <span class="pmid">PMID: 42827187</span>
+                    </div>
+                    
+                </article>
+                <article class="article-card">
+                    <a href="https://doi.org/10.1038/s41574-026-01313-1" target="_blank" rel="noopener noreferrer">
+                        <h3>Author Correction: Diagnosis and management of Silver-Russell syndrome: second international consensus statement.</h3>
+                    </a>
+                    <div class="article-meta">
+                        <span class="authors">Wakeling E, Davies JH, Giabicani E et al.</span>
+                        <span class="date-badge">12/2026</span>
+                        <span class="pmid">PMID: 42816590</span>
+                    </div>
+                    
+                </article>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>EndoNews Weekly &mdash; Généré le 15/12/2026 à 03:05</p>
+            <p>Source : PubMed / NCBI E-utilities</p>
+            <p style="margin-top: 6px;">
+                <a href="https://github.com/mirakle88/CC_EndoNews" target="_blank">GitHub</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

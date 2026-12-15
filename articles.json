@@ -1,0 +1,770 @@
+{
+  "JCEM": {
+    "name": "The Journal of Clinical Endocrinology & Metabolism",
+    "short": "JCEM",
+    "color": "#1a5276",
+    "articles": [
+      {
+        "pmid": "43182677",
+        "title": "Predictors of Pubertal Progression in Girls with an Initial Negative GnRH Stimulation Test.",
+        "authors": "Cho MH, Oh JH, Shim YS et al.",
+        "abstract": "An initial negative gonadotropin-releasing hormone (GnRH) stimulation test does not exclude subsequent pubertal progression in girls with suspected central precocious puberty (CPP), but predictors of progression remain unclear. To identify predictors of pubertal progression after an initial negat...",
+        "date": "14/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag494",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      },
+      {
+        "pmid": "43165229",
+        "title": "Approach to the Management of Female Athletes with Amenorrhea.",
+        "authors": "Weems C, Rotsaert C, Perez A et al.",
+        "abstract": "Female athletes may develop functional hypothalamic amenorrhea due to relative energy deficiency resulting from inadequate caloric intake relative to exercise energy expenditure. This energy deficit triggers hormonal adaptations that aim to conserve energy, optimize substrate availability, and pr...",
+        "date": "10/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag490",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      },
+      {
+        "pmid": "43165001",
+        "title": "Correction to: \"Renal Protective Effect of Metformin in Type 2 Diabetes Patients\".",
+        "authors": "",
+        "abstract": "",
+        "date": "10/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag457",
+        "pub_types": [
+          "Published Erratum"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      },
+      {
+        "pmid": "43153448",
+        "title": "Trends in Thyroid Ultrasound Use and Diagnostic Timing in the US, 2011-2023.",
+        "authors": "Takagi M, Claros AG, Seib CD et al.",
+        "abstract": "Increasing thyroid ultrasound (TUS) use has raised concerns about overdiagnosis and overtreatment. To characterize trends in TUS use and downstream outcomes. Retrospective cohort study. Commercial and Medicare Advantage claims across the U.S. Adults undergoing a first observed TUS from 2011 to 20...",
+        "date": "08/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag488",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      },
+      {
+        "pmid": "43147629",
+        "title": "Pediatric patients with papillary thyroid carcinoma and a structurally incomplete response: longitudinal outcomes and need for a second intervention.",
+        "authors": "Kotwal N, Ghossein R, Saliba M et al.",
+        "abstract": "This study aims to describe short-term responses and long-term outcomes in pediatric patients treated with total thyroidectomy (TT) and I-131, with a focus on patients with a structural incomplete response. This was a retrospective chart review of patients treated between 2002 and 2020 at a high-...",
+        "date": "07/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag384",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      },
+      {
+        "pmid": "43145977",
+        "title": "Movement Behaviors and Sleep Patterns in Non-Obese Girls With Premature Adrenarche: A BEGRADE Study.",
+        "authors": "Phan D, Augsburger P, Zingg T et al.",
+        "abstract": "The relationship between movement behaviors, sleep and premature adrenarche (PA) are not well understood. By contrast, accelerated early growth has been associated with PA and obesity, yet evidence in non-obese PA girls remains limited. To compare 24-hour movement behaviors between girls with PA ...",
+        "date": "07/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag486",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      },
+      {
+        "pmid": "43130559",
+        "title": "Romosozumab is associated with large BMD increases in premenopausal idiopathic osteoporosis.",
+        "authors": "Lynch L, Kamanda-Kosseh M, Christopoulos A et al.",
+        "abstract": "Premenopausal women with idiopathic osteoporosis (PremenIOP) have profound deficits in bone mineral density (BMD)/microarchitecture. Romosozumab has not been studied in PremenIOP. To define effects of romosozumab on BMD and bone turnover markers (BTM) in PremenIOP; compare response to historical,...",
+        "date": "03/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag485",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      },
+      {
+        "pmid": "43130492",
+        "title": "Efficacy and safety of oral VK2735, a GIP/GLP-1 receptor dual agonist, for weight management in participants without diabetes: 13-week VENTURE-Oral study.",
+        "authors": "Apovian CM, Hedges P, Bays HE et al.",
+        "abstract": "Obesity is a global health crisis, driving long-term cardiometabolic, mechanical, and economic burdens. Oral alternatives are needed to achieve greater access for those who suffer from obesity and to ensure long-term use in a convenient, cost-effective manner. To evaluate the safety, tolerability...",
+        "date": "03/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag392",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      },
+      {
+        "pmid": "43122956",
+        "title": "Correction to: Effect of Spironolactone and Cyproterone Acetate on Breast Growth in Transgender People: A Randomized Clinical Trial.",
+        "authors": "",
+        "abstract": "",
+        "date": "02/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag473",
+        "pub_types": [
+          "Published Erratum"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      },
+      {
+        "pmid": "43122949",
+        "title": "Approach to transition of patients with Prader-Willi syndrome.",
+        "authors": "Yordanova N, Kerkhof GF, de Graaff LCG",
+        "abstract": "",
+        "date": "02/12/2026",
+        "link": "https://doi.org/10.1210/clinem/dgag378",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "JCEM",
+        "journal_full": "The Journal of Clinical Endocrinology & Metabolism",
+        "color": "#1a5276"
+      }
+    ]
+  },
+  "Endocr Rev": {
+    "name": "Endocrine Reviews",
+    "short": "Endocr Rev",
+    "color": "#6c3483",
+    "articles": [
+      {
+        "pmid": "43183055",
+        "title": "Adipose NLRP3 Inflammasome in Obesity: Mechanisms, Crosstalk, and Therapeutic Targeting.",
+        "authors": "Javaid HMA, Nagarajan S, Mantzoros CS et al.",
+        "abstract": "Obesity is characterized by chronic low-grade inflammation within adipose tissue that drives insulin resistance and broader cardiometabolic dysfunction. Among the inflammatory pathways implicated in this process, the NLRP3 inflammasome has emerged as a key integrator of metabolic stress linking a...",
+        "date": "14/12/2026",
+        "link": "https://doi.org/10.1210/endrev/bnag046",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Endocr Rev",
+        "journal_full": "Endocrine Reviews",
+        "color": "#6c3483"
+      }
+    ]
+  },
+  "Thyroid": {
+    "name": "Thyroid",
+    "short": "Thyroid",
+    "color": "#117864",
+    "articles": [
+      {
+        "pmid": "43146430",
+        "title": "In Response to Ward et al.: \"The Iatrogenic Delay Paradox: A Call for Contextual Adaptation of the 2026 ATA Guidelines\".",
+        "authors": "Korevaar TIM, Leung AM, Bliddal S et al.",
+        "abstract": "",
+        "date": "07/12/2026",
+        "link": "https://doi.org/10.1177/10507256261510372",
+        "pub_types": [
+          "Letter"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      },
+      {
+        "pmid": "43146428",
+        "title": "Pathogenic THRB Splice Site Variants Lead to Exon 4 Skipping and TRβ1 Gain of Function.",
+        "authors": "Hönes GS, Liao XH, Sevindik FZ et al.",
+        "abstract": "Heterozygous c.283 + 1G>A and c.283G>A variants in the THRB gene, encoding for thyroid hormone receptor (TR) β1 and β2, lead to autosomal dominant macular dystrophy (ADMD). We report the detailed clinical characterization of two first-degree relatives with ADMD, heterozygous for THRB c.283 + 1G>A...",
+        "date": "07/12/2026",
+        "link": "https://doi.org/10.1177/10507256261511359",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      },
+      {
+        "pmid": "43115101",
+        "title": "Cumulative Exposure to Subclinical Hypothyroidism and End of Follow-Up Health-Related Quality of Life: Nearly Two Decades of Follow-Up in the Tehran Thyroid Study.",
+        "authors": "Soltani K, Masoumi S, Rezaei Zadeh Rukerd M et al.",
+        "abstract": "Subclinical hypothyroidism (SCH) is a common thyroid disorder associated with several complications, yet whether and when to initiate treatment remains debated. Although treatment decisions are usually guided by biomarkers, some individuals report persistent symptoms not fully captured by laborat...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1177/10507256261511389",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      },
+      {
+        "pmid": "43115081",
+        "title": "Machine-Learning-Assisted Metabolomic Profiling as a Rule-Out Strategy for Indeterminate Thyroid Nodules: A Proof-of-Concept Study.",
+        "authors": "Wan TY, Chai LMX, Yu JY et al.",
+        "abstract": "Indeterminate thyroid fine-needle aspiration biopsy (FNAB) results (Bethesda categories III-V) prompt diagnostic surgery because of the associated malignancy risk. However, up to 50% of these nodules are ultimately benign, leading to potentially avoidable thyroidectomies. We therefore evaluated a...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1177/10507256261511451",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      },
+      {
+        "pmid": "43115079",
+        "title": "Redifferentiation of Refractory Thyroid Cancer of Follicular Origin: National French Experience of the ENDOCAN-TUTHYREF Network.",
+        "authors": "Lamartina L, Castellnou S, Schubert L et al.",
+        "abstract": "Radioiodine-refractory thyroid cancer (RAI-R TC) is associated with poor prognosis and limited therapeutic options. Redifferentiation therapy, which aims to restore radioiodine (RAI uptake and induce tumor response, has emerged as a promising strategy. The VIEREDIFF study evaluates its efficacy a...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1177/10507256261510184",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      },
+      {
+        "pmid": "43115075",
+        "title": "Primary Porcine Thyroid Follicles for In Vitro Assessment of Thyroid Hormone Biosynthesis Disruptors.",
+        "authors": "Dahmen L, Arnold S, Mählis G et al.",
+        "abstract": "Chemicals interacting with the tightly regulated thyroid hormone (TH) system (THS), especially TH biosynthesis, can induce severe health effects, given the critical role of TH in regulating metabolism, growth, and neurodevelopment. Exposure to such disruptors, particularly during sensitive develo...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1177/10507256261510175",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      },
+      {
+        "pmid": "43018984",
+        "title": "Artificial Intelligence Models to Predict Recurrence in Patients with Differentiated Thyroid Cancer: A PROBAST + AI Systematic Review of Clinical Applicability.",
+        "authors": "Solis-Pazmino P, Samaniego AF, Golbert L et al.",
+        "abstract": "Differentiated thyroid cancer (DTC) generally carries an excellent prognosis, yet recurrence occurs in up to 8-9% of patients. Artificial intelligence (AI) models are increasingly proposed to predict DTC recurrence; however, their methodological quality and clinical readiness are poorly defined. ...",
+        "date": "12/11/2026",
+        "link": "https://doi.org/10.1177/10507256261504546",
+        "pub_types": [
+          "Systematic Review",
+          "Journal Article",
+          "Review"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      },
+      {
+        "pmid": "43007078",
+        "title": "Lymphopenia and Circulating Biomarker Dynamics Associated with Clinical Outcome and Toxicity in Pazopanib-Treated Radioiodine-Refractory Thyroid Cancer: Exploratory Analyses from the Pazothyr Trial.",
+        "authors": "Rodriguez C, Dalban C, Colombe-Vermorel A et al.",
+        "abstract": "Pazopanib showed clinical activity in progressive radioiodine-refractory differentiated thyroid carcinoma (RAIR-DTC), although its use is limited by substantial toxicity not reduced by intermittent treatment. We aimed to identify biomarkers associated with outcome and treatment-related toxicity i...",
+        "date": "10/11/2026",
+        "link": "https://doi.org/10.1177/10507256261500974",
+        "pub_types": [
+          "Clinical Trial, Phase II",
+          "Journal Article",
+          "Multicenter Study",
+          "Randomized Controlled Trial"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      },
+      {
+        "pmid": "42975204",
+        "title": "The Effects of Radioiodine Treatment on Health-Related Quality of Life in Patients Treated for a Differentiated Thyroid Carcinoma: A Systematic Review and Meta-Analysis.",
+        "authors": "Bondet de La Bernardie S, Lussey-Lepoutre C, Buffet C et al.",
+        "abstract": "The incidence of differentiated thyroid carcinoma (DTC) has markedly increased since the 1990s. The patients' health-related quality of life (HRQoL) is an essential outcome to consider, both short- and long-term. After thyroidectomy, treatment generally includes radioiodine therapy (RIT), the imp...",
+        "date": "03/11/2026",
+        "link": "https://doi.org/10.1177/10507256261499230",
+        "pub_types": [
+          "Journal Article",
+          "Systematic Review",
+          "Meta-Analysis",
+          "Review"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      },
+      {
+        "pmid": "42921690",
+        "title": "Paternally Inherited DIO3 Loss and Infantile-Onset Central Hypothyroidism: Human Evidence for a Novel Mechanism of Hypothalamic-Pituitary-Thyroid Axis Dysregulation.",
+        "authors": "Hori T, Ito H, Sakashita T et al.",
+        "abstract": "DIO3 encodes type 3 iodothyronine deiodinase, the major thyroid hormone-inactivating enzyme, and is an imprinted gene with preferential paternal-allele expression demonstrated in human neonatal skin. Dio3-deficient mice develop neonatal thyrotoxicosis followed by central hypothyroidism, but human...",
+        "date": "24/10/2026",
+        "link": "https://doi.org/10.1177/10507256261500920",
+        "pub_types": [
+          "Journal Article",
+          "Case Reports"
+        ],
+        "journal": "Thyroid",
+        "journal_full": "Thyroid",
+        "color": "#117864"
+      }
+    ]
+  },
+  "Diabetes Care": {
+    "name": "Diabetes Care",
+    "short": "Diabetes Care",
+    "color": "#c0392b",
+    "articles": [
+      {
+        "pmid": "43184180",
+        "title": "CERS2 Haploinsufficiency Associated With Atypical Partial Lipodystrophy and Severe Steatotic Liver Disease: A RADIANT Discovery.",
+        "authors": "Besci O, Celik B, Celik Guler M et al.",
+        "abstract": "",
+        "date": "14/12/2026",
+        "link": "https://doi.org/10.2337/dc26-0327",
+        "pub_types": [
+          "Letter"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      },
+      {
+        "pmid": "43165851",
+        "title": "Hippuric Acid, Fiber Intake, Gut Microbiome, and Cardiometabolic Health in U.S. Populations.",
+        "authors": "Wang X, Liang X, Wang Z et al.",
+        "abstract": "The microbial determinants and metabolic relevance of hippuric acid remain unclear. To identify gut microbial species associated with plasma hippuric acid, we examined relationships among diet, microbiota, and hippuric acid and evaluated associations with type 2 diabetes (T2D), cardiovascular dis...",
+        "date": "10/12/2026",
+        "link": "https://doi.org/10.2337/dc26-1829",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      },
+      {
+        "pmid": "43165823",
+        "title": "Functional Insights Into HNF1B Variants Enable Improved Interpretation and Diagnosis of Monogenic Diabetes.",
+        "authors": "Pavithram A, Bouvet D, Saint-Martin C et al.",
+        "abstract": "Hepatocyte nuclear factor 1 β-associated maturity onset diabetes of the young (HNF1B-MODY) is characterized by marked phenotypic variability, making genetic diagnosis challenging, particularly for missense variants that are frequently classified as variants of uncertain significance (VUS). Althou...",
+        "date": "10/12/2026",
+        "link": "https://doi.org/10.2337/dc26-1828",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      },
+      {
+        "pmid": "43159525",
+        "title": "Phenotypic Diabetes Clusters and Durability of Glycemic Control With Glucose-Lowering Therapies in the GRADE Comparative Effectiveness Trial.",
+        "authors": "Szczerbinski L, Bebu I, Wangden TY et al.",
+        "abstract": "To evaluate whether phenotypic diabetes clusters predict durability of glycemic control and differential responses to therapy and provide prognostic value beyond simple clinical features in individuals with type 2 diabetes. We performed a post hoc analysis of the GRADE trial, which randomly assig...",
+        "date": "09/12/2026",
+        "link": "https://doi.org/10.2337/dc26-1634",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      },
+      {
+        "pmid": "43159104",
+        "title": "Vitamin B12 Levels in Metformin-Treated Participants in GRADE.",
+        "authors": "Crandall JP, Seaquist ER, Pop-Busui R et al.",
+        "abstract": "",
+        "date": "09/12/2026",
+        "link": "https://doi.org/10.2337/dc26-1920",
+        "pub_types": [
+          "Letter"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      },
+      {
+        "pmid": "43147780",
+        "title": "Stability and Transitions of Phenotypic Diabetes Clusters During Glucose-Lowering Therapy in the GRADE Clinical Trial.",
+        "authors": "Szczerbinski L, Wangden TY, Bebu I et al.",
+        "abstract": "Phenotype-based clustering of type 2 diabetes offers promise for precision medicine, but whether cluster assignments remain stable and respond differentially to treatment is unclear. We examined cluster stability and treatment effects on transitions in the Glycemia Reduction Approaches in Diabete...",
+        "date": "07/12/2026",
+        "link": "https://doi.org/10.2337/dc26-1635",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      },
+      {
+        "pmid": "43137591",
+        "title": "Central Adiposity-Related Lipidomic Signatures and Changed Diabetes Risks in a Cohort and Heterogeneous Glycemic Responses in a Dietary Intervention Trial.",
+        "authors": "Li X, Sun L, Luo Y et al.",
+        "abstract": "Whether central adiposity-related circulating lipid signatures link to diabetes risk remains unclear. We aimed to derive a central fat-related lipidomic score (CFLS) and assess its associations with diabetes risk and dietary intervention responses. We derived CFLS in a 6-year cohort (N = 844 with...",
+        "date": "04/12/2026",
+        "link": "https://doi.org/10.2337/dc26-2117",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      },
+      {
+        "pmid": "43137566",
+        "title": "Explainable AI-Based Decision Support for Nocturnal Hypoglycemia Prevention in Type 1 Diabetes.",
+        "authors": "Roquemen-Echeverri V, Jacobs PG, Mosquera-Lopez C",
+        "abstract": "",
+        "date": "04/12/2026",
+        "link": "https://doi.org/10.2337/dc26-2180",
+        "pub_types": [
+          "Letter"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      },
+      {
+        "pmid": "43118289",
+        "title": "Erratum. 30-Year Trends in Microvascular Complications and Treatment in Adolescents With Type 1 Diabetes. Diabetes Care 2026;49:1613-1620.",
+        "authors": "Calligaro LI, Liew G, Cho YH et al.",
+        "abstract": "In the article cited above, data in the results section of the abstract did not correctly correspond with data in the main article text. The sentence originally published as \"Over time, multiple daily injection (MDI)/continuous subcutaneous insulin infusion (CSII) use increased, with a decrease i...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.2337/dc27-er02a",
+        "pub_types": [
+          "Published Erratum"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      },
+      {
+        "pmid": "43118244",
+        "title": "Comparative Incidence of Major Adverse Liver Outcomes and Other Major Complications in Type 2 Diabetes: A Nationwide Cohort Study of 539,914 Swedish Individuals.",
+        "authors": "Ullman S, Hagström H, Carrero JJ et al.",
+        "abstract": "Type 2 diabetes is associated with a broad range of complications, most of which are routinely screened for in clinical practice. Steatotic liver disease is common in this population and may progress to cirrhosis; however, screening for liver fibrosis remains low despite guideline recommendations...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.2337/dc26-1444",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Diabetes Care",
+        "journal_full": "Diabetes Care",
+        "color": "#c0392b"
+      }
+    ]
+  },
+  "EJE": {
+    "name": "European Journal of Endocrinology",
+    "short": "EJE",
+    "color": "#2874a6",
+    "articles": [
+      {
+        "pmid": "43182751",
+        "title": "Perioperative management of hormonal active adrenal tumors.",
+        "authors": "Chiapponi C, Remde H, Fassnacht M",
+        "abstract": "The adoption of minimally invasive surgery and the increased awareness of the importance of perioperative medical management have contributed substantially to the reduction in morbidity associated with adrenal surgery over recent decades. The aims of perioperative management are to assess end-org...",
+        "date": "14/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag241",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      },
+      {
+        "pmid": "43182710",
+        "title": "Recommendation-specific implementation of the 2023 ESE/ENSAT adrenal incidentaloma guideline in the initial diagnostic and therapeutic pathway: a multicentre study across seven Italian referral centres.",
+        "authors": "Parasiliti-Caprino M, Ceccato F, Procopio M et al.",
+        "abstract": "We evaluated real-world implementation of the 2023 European Society of Endocrinology/European Network for the Study of Adrenal Tumors (ESE/ENSAT) adrenal incidentaloma guideline using a recommendation-by-recommendation audit of the initial diagnostic and therapeutic pathway. Multicentre retrospec...",
+        "date": "14/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag239",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      },
+      {
+        "pmid": "43182709",
+        "title": "A Long-Acting Glucagon Analogue is Effective in Severe Neonatal Congenital Hyperinsulinism.",
+        "authors": "Cohen A, Amitay E, Schuldenfrei YA et al.",
+        "abstract": "Severe congenital hyperinsulinism (CHI) causing persistent neonatal hypoglycemia remains a major therapeutic challenge. Current standards of care, including diazoxide and somatostatin analogues, are often limited by inadequate response or adverse effects, frequently mandating consequent pancreate...",
+        "date": "14/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag240",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      },
+      {
+        "pmid": "43168512",
+        "title": "Rethinking diminished ovarian reserve in an age-integrated endocrine framework.",
+        "authors": "Marina LV, Prete A, Radonjić NV",
+        "abstract": "Diminished ovarian reserve (DOR) was introduced to capture the dependence of fertility potential on both oocyte quantity and the age-related decline in oocyte quality. Despite its widespread clinical use, DOR lacks a universal definition and has been interpreted predominantly within the context o...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag190",
+        "pub_types": [
+          "Journal Article",
+          "Review"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      },
+      {
+        "pmid": "43168088",
+        "title": "Hormonal crosstalk in the adrenal gland: from biological principles to clinical implications.",
+        "authors": "Bechmann N, Gebhardt M, Prete A",
+        "abstract": "The adrenal gland comprises two embryologically distinct but functionally integrated endocrine tissues: the steroid-producing cortex and the catecholamine-producing medulla. Under physiological conditions, glucocorticoids released by the adrenal cortex regulate medullary chromaffin cell function ...",
+        "date": "11/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag238",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      },
+      {
+        "pmid": "43159564",
+        "title": "Correction to: Epidemiology of pheochromocytoma and paraganglioma: population-based cohort study.",
+        "authors": "",
+        "abstract": "",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag221",
+        "pub_types": [
+          "Published Erratum"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      },
+      {
+        "pmid": "43159563",
+        "title": "Cell-free DNA and circulating BRAF p.V600E as dynamic biomarkers for disease monitoring in BRAF-mutant anaplastic thyroid cancer: a prospective study.",
+        "authors": "Rodrigues R, da Silva TN, Saramago A et al.",
+        "abstract": "In BRAF-mutant anaplastic thyroid cancer (ATC), dabrafenib and trametinib (DT) has significantly improved patients' survival. However, imaging techniques often fail to detect minimal residual disease or early relapse. Liquid biopsy enables minimally invasive monitoring of cell-free DNA (cfDNA) an...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag214",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      },
+      {
+        "pmid": "43146725",
+        "title": "Cardiometabolic effects of a 12-week discontinuation and reinitiation of estradiol monotherapy in older transgender women: an exploratory within-subject trial.",
+        "authors": "van Heesewijk JO, Geels RES, Kreukels BPC et al.",
+        "abstract": "The number of transgender women receiving long-term estradiol therapy is increasing. Although estradiol therapy is generally continued lifelong, particularly after gonadectomy, it is sometimes discontinued for medical or personal reasons, while cardiometabolic consequences remain unknown. This st...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag219",
+        "pub_types": [
+          "Journal Article",
+          "Clinical Trial"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      },
+      {
+        "pmid": "43130383",
+        "title": "Whole-genome sequencing identifies cryptic PHEX variants in 8 X-linked hypophosphatemia patients with negative standard genetic testing.",
+        "authors": "Rothenbuhler A, Bouligand J, Pacot L et al.",
+        "abstract": "X-linked hypophosphataemia (XLH) is caused by pathogenic PHEX variations, but standard genetic testing fails to identify a causative variant in 10%-15% of clinically suspected cases. We assessed the diagnostic yield of whole-genome sequencing (WGS) in patients with fibroblast growth factor 23 (FG...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag237",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      },
+      {
+        "pmid": "43123604",
+        "title": "Clinical characteristics and prognosis analysis of pediatric adrenocortical carcinoma: a multicenter retrospective cohort in China.",
+        "authors": "Lin Y, Mao J, Wu Y et al.",
+        "abstract": "Pediatric adrenocortical carcinoma (pACC) is a rare childhood tumor with dismal prognosis. This multicenter retrospective study analysed clinical characteristics, therapies, and prognostic factors of Chinese pACC patients. We retrospectively enrolled 155 patients with pathologically confirmed pAC...",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1093/ejendo/lvag224",
+        "pub_types": [
+          "Journal Article",
+          "Multicenter Study"
+        ],
+        "journal": "EJE",
+        "journal_full": "European Journal of Endocrinology",
+        "color": "#2874a6"
+      }
+    ]
+  },
+  "Nat Rev Endocrinol": {
+    "name": "Nature Reviews Endocrinology",
+    "short": "Nat Rev Endocrinol",
+    "color": "#8e44ad",
+    "articles": [
+      {
+        "pmid": "43167363",
+        "title": "Developing a novel insulin receptor agonist.",
+        "authors": "Greenhill C",
+        "abstract": "",
+        "date": "10/12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01347-5",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      },
+      {
+        "pmid": "43155185",
+        "title": "Gut versus islet: untangling GLP1 sources in glucose homeostasis.",
+        "authors": "Kang Y, Xu Y",
+        "abstract": "",
+        "date": "08/12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01345-7",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      },
+      {
+        "pmid": "43155184",
+        "title": "New device compensates for vagus nerve dysfunction in diabetes mellitus.",
+        "authors": "Carty S",
+        "abstract": "",
+        "date": "08/12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01346-6",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      },
+      {
+        "pmid": "43149680",
+        "title": "A remarkable year for pancreatic islet biology, pathology and therapy.",
+        "authors": "Yang SN, Berggren PO",
+        "abstract": "",
+        "date": "07/12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01344-8",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      },
+      {
+        "pmid": "43126931",
+        "title": "From PCOS to PMOS: changing perspectives and emerging therapies.",
+        "authors": "Campbell RE",
+        "abstract": "",
+        "date": "02/12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01343-9",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      },
+      {
+        "pmid": "43120133",
+        "title": "Cushing disease: from tumour biology to precision care.",
+        "authors": "Fragoso MCBV",
+        "abstract": "",
+        "date": "01/12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01342-w",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      },
+      {
+        "pmid": "42907590",
+        "title": "Gut microbiome development could predict T1DM risk.",
+        "authors": "Tysoe O",
+        "abstract": "",
+        "date": "12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01320-2",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      },
+      {
+        "pmid": "42897270",
+        "title": "A new role in lipid metabolism for an orphan transporter.",
+        "authors": "Carty S",
+        "abstract": "",
+        "date": "12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01319-9",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      },
+      {
+        "pmid": "42827187",
+        "title": "Effects of weight cycling in the presence and absence of obesity.",
+        "authors": "Magkos F, Stefan N",
+        "abstract": "",
+        "date": "12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01311-3",
+        "pub_types": [
+          "Journal Article"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      },
+      {
+        "pmid": "42816590",
+        "title": "Author Correction: Diagnosis and management of Silver-Russell syndrome: second international consensus statement.",
+        "authors": "Wakeling E, Davies JH, Giabicani E et al.",
+        "abstract": "",
+        "date": "12/2026",
+        "link": "https://doi.org/10.1038/s41574-026-01313-1",
+        "pub_types": [
+          "Published Erratum"
+        ],
+        "journal": "Nat Rev Endocrinol",
+        "journal_full": "Nature Reviews Endocrinology",
+        "color": "#8e44ad"
+      }
+    ]
+  }
+}
